@@ -1,0 +1,83 @@
+{
+ "surface_loss": {
+  "value": 0.45,
+  "basis": "fitted",
+  "source": "kaub-2022"
+ },
+ "delta_nir_mm": {
+  "value": 4.5,
+  "basis": "fitted",
+  "source": "kaub-2022"
+ },
+ "delta_red_mm": {
+  "value": 3.3,
+  "basis": "derived",
+  "source": "skin-optics-633-830"
+ },
+ "band_low": {
+  "value": 1,
+  "basis": "reviews",
+  "source": "zein-2018"
+ },
+ "band_high": {
+  "value": 10,
+  "basis": "reviews",
+  "source": "zein-2018"
+ },
+ "band_peak": {
+  "value": 4,
+  "basis": "assumed centre of the band",
+  "source": "zein-2018"
+ },
+ "unreached": {
+  "value": 0.1,
+  "basis": "assumed"
+ },
+ "unblock_tau_s": {
+  "value": 30,
+  "basis": "illustrative"
+ },
+ "flow_during_min": {
+  "value": 5,
+  "basis": "measured on the wrist",
+  "source": "microcirculation-2020"
+ },
+ "flow_during_level": {
+  "value": 0.5,
+  "basis": "measured on the wrist",
+  "source": "microcirculation-2020"
+ },
+ "flow_peak_after_min": {
+  "value": 20,
+  "basis": "measured on the wrist",
+  "source": "microcirculation-2020"
+ },
+ "flow_zero_after_min": {
+  "value": 60,
+  "basis": "illustrative"
+ },
+ "atp_from_min": {
+  "value": 20,
+  "basis": "illustrative"
+ },
+ "atp_peak_from_h": {
+  "value": 3,
+  "basis": "cells in a dish",
+  "source": "ferraresi-2015"
+ },
+ "atp_peak_to_h": {
+  "value": 6,
+  "basis": "cells in a dish",
+  "source": "ferraresi-2015"
+ },
+ "atp_zero_h": {
+  "value": 24,
+  "basis": "illustrative",
+  "source": "pbm-660-980-2021"
+ },
+ "atp_red_tail": {
+  "value": 0.2,
+  "basis": "illustrative",
+  "source": "pbm-660-980-2021"
+ }
+}

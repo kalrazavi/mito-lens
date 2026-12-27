@@ -1,0 +1,529 @@
+{
+ "spots": {
+  "face": {
+   "name": "Face front",
+   "mode": "red",
+   "light": "a",
+   "ev": "moderate",
+   "why": "Modest improvement in fine lines and skin texture. Judge it at 8 to 15 weeks of steady use.",
+   "study": "Facial trials ran about twice a week for 30 sessions, at doses from roughly 9 to 126 J/cm² on different devices. None sets a length for this bulb.",
+   "care": "Wear the opaque goggles that came with the bulb, even on red only. This pass overlaps the other face passes, so the same skin gets more than one timer.",
+   "z": [
+    [
+     "f",
+     0,
+     24,
+     9,
+     11
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "face",
+   "min": 8,
+   "overlaps": [
+    "cheekL",
+    "cheekR",
+    "forehead"
+   ]
+  },
+  "forehead": {
+   "name": "Forehead",
+   "mode": "red",
+   "light": "a",
+   "ev": "moderate",
+   "why": "Same facial-skin goal: fine lines and texture over 8 to 15 weeks. The front-face pass reaches the forehead too.",
+   "study": "Facial trials ran about twice a week for 30 sessions, at doses from roughly 9 to 126 J/cm² on different devices. None sets a length for this bulb.",
+   "care": "Wear the opaque goggles that came with the bulb, even on red only. This pass overlaps the other face passes, so the same skin gets more than one timer.",
+   "z": [
+    [
+     "f",
+     0,
+     15,
+     8,
+     4.5
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "face",
+   "min": 5,
+   "overlaps": [
+    "cheekL",
+    "cheekR",
+    "face"
+   ]
+  },
+  "cheekL": {
+   "name": "Left cheek + ear",
+   "mode": "red",
+   "light": "a",
+   "ev": "moderate",
+   "why": "Possible cheek texture improvement over weeks. Nothing is established for the ear.",
+   "study": "Facial trials ran about twice a week for 30 sessions, at doses from roughly 9 to 126 J/cm² on different devices. None sets a length for this bulb.",
+   "care": "Wear the opaque goggles that came with the bulb, even on red only. This pass overlaps the other face passes, so the same skin gets more than one timer.",
+   "z": [
+    [
+     "f",
+     9,
+     25,
+     5.5,
+     7
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "face",
+   "min": 4,
+   "overlaps": [
+    "cheekR",
+    "face",
+    "forehead"
+   ]
+  },
+  "cheekR": {
+   "name": "Right cheek + ear",
+   "mode": "red",
+   "light": "a",
+   "ev": "moderate",
+   "why": "Possible cheek texture improvement over weeks. Nothing is established for the ear.",
+   "study": "Facial trials ran about twice a week for 30 sessions, at doses from roughly 9 to 126 J/cm² on different devices. None sets a length for this bulb.",
+   "care": "Wear the opaque goggles that came with the bulb, even on red only. This pass overlaps the other face passes, so the same skin gets more than one timer.",
+   "z": [
+    [
+     "f",
+     -9,
+     25,
+     5.5,
+     7
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "face",
+   "min": 4,
+   "overlaps": [
+    "cheekL",
+    "face",
+    "forehead"
+   ]
+  },
+  "neckF": {
+   "name": "Front of neck",
+   "mode": "red",
+   "light": "",
+   "ev": "weak",
+   "why": "Possible improvement in neck wrinkles. A purpose-built neck device showed it by week 8 to 12; how well that carries over to this bulb is unknown.",
+   "study": "Neck trials used 9 minutes, five days a week for 12 weeks (one at 25 mW/cm², 13.5 J/cm², red plus NIR). Once a week is far less often.",
+   "care": "Kept red only, as you first set it; that is your preference, not a proven thyroid safeguard. The thyroid sits here, so with thyroid disease or a nodule ask a clinician first.",
+   "z": [
+    [
+     "f",
+     0,
+     40,
+     6.5,
+     4
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "neck_front",
+   "min": 5,
+   "overlaps": []
+  },
+  "neckB": {
+   "name": "Back of neck",
+   "mode": "both",
+   "light": "",
+   "ev": "none",
+   "why": "No established nerve or general wellness benefit. This one is your own experiment.",
+   "study": "No human protocol found for this use with a bulb like this, so there is no evidence-based length.",
+   "care": "Keep the beam on the neck and away from your eyes.",
+   "z": [
+    [
+     "b",
+     0,
+     40,
+     6.5,
+     4
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "neck_back",
+   "min": 5,
+   "overlaps": []
+  },
+  "chestL": {
+   "name": "Left chest",
+   "mode": "both",
+   "light": "",
+   "ev": "weak",
+   "why": "Local muscle recovery is possible. No reliable time to a noticeable effect.",
+   "study": "Sports studies dose in total joules per muscle, mostly right before exercise, with probes or clusters. That does not convert to minutes for this bulb.",
+   "care": "The two chest passes overlap at the sternum. Count Friday's extra pass too.",
+   "z": [
+    [
+     "f",
+     10,
+     57,
+     9,
+     8
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "trunk",
+   "min": 5,
+   "overlaps": [
+    "chestR",
+    "extra"
+   ]
+  },
+  "chestR": {
+   "name": "Right chest",
+   "mode": "both",
+   "light": "",
+   "ev": "weak",
+   "why": "Local muscle recovery is possible. No reliable time to a noticeable effect.",
+   "study": "Sports studies dose in total joules per muscle, mostly right before exercise, with probes or clusters. That does not convert to minutes for this bulb.",
+   "care": "The two chest passes overlap at the sternum. Count Friday's extra pass too.",
+   "z": [
+    [
+     "f",
+     -10,
+     57,
+     9,
+     8
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "trunk",
+   "min": 5,
+   "overlaps": [
+    "chestL",
+    "extra"
+   ]
+  },
+  "bellyTop": {
+   "name": "Upper belly",
+   "mode": "both",
+   "light": "",
+   "ev": "none",
+   "why": "No established belly-fat or core benefit with this bulb.",
+   "study": "Abdominal research used dedicated body-contouring devices and mixed protocols. Nothing transfers to a timer here.",
+   "care": "Overlaps the lower belly pass.",
+   "z": [
+    [
+     "f",
+     0,
+     75,
+     14,
+     6.5
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "abdomen",
+   "min": 8,
+   "overlaps": [
+    "bellyBottom"
+   ]
+  },
+  "bellyBottom": {
+   "name": "Lower belly",
+   "mode": "both",
+   "light": "",
+   "ev": "none",
+   "why": "No established spot fat loss or recovery effect.",
+   "study": "Abdominal research used dedicated body-contouring devices and mixed protocols. Nothing transfers to a timer here.",
+   "care": "Overlaps the upper belly and pelvic passes.",
+   "z": [
+    [
+     "f",
+     0,
+     88,
+     14,
+     6.5
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "abdomen",
+   "min": 6,
+   "overlaps": [
+    "bellyTop",
+    "pelvic"
+   ]
+  },
+  "pelvic": {
+   "name": "Pelvic area",
+   "mode": "both",
+   "light": "",
+   "ev": "none",
+   "why": "No established benefit for routine exposure of a healthy pelvis, and none for fertility or testosterone.",
+   "study": "No human protocol found for this use with a bulb like this, so there is no evidence-based length.",
+   "care": "Above the pubic bone only. Keep the testes out of the beam; physiotherapy guidance advises against light over them.",
+   "z": [
+    [
+     "f",
+     0,
+     101,
+     11,
+     5.5
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "abdomen",
+   "min": 5,
+   "overlaps": [
+    "bellyBottom"
+   ]
+  },
+  "shoulderL": {
+   "name": "Left shoulder",
+   "mode": "both",
+   "light": "",
+   "ev": "weak",
+   "why": "Possible short-term recovery after exercise. No reliable time to a noticeable effect.",
+   "study": "Sports studies dose in total joules per muscle, mostly right before exercise, with probes or clusters. That does not convert to minutes for this bulb.",
+   "care": "Keep the lamp steady if you move it.",
+   "z": [
+    [
+     "f",
+     23,
+     47,
+     7,
+     7
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "trunk",
+   "min": 5,
+   "overlaps": []
+  },
+  "shoulderR": {
+   "name": "Right shoulder",
+   "mode": "both",
+   "light": "",
+   "ev": "weak",
+   "why": "Possible short-term recovery after exercise. No reliable time to a noticeable effect.",
+   "study": "Sports studies dose in total joules per muscle, mostly right before exercise, with probes or clusters. That does not convert to minutes for this bulb.",
+   "care": "Keep the lamp steady if you move it.",
+   "z": [
+    [
+     "f",
+     -23,
+     47,
+     7,
+     7
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "trunk",
+   "min": 5,
+   "overlaps": []
+  },
+  "calfL": {
+   "name": "Left calf",
+   "mode": "both",
+   "light": "",
+   "ev": "weak",
+   "why": "Possible help with exercise fatigue or soreness. An ongoing circulation benefit is unproven.",
+   "study": "Sports studies dose in total joules per muscle, mostly right before exercise, with probes or clusters. That does not convert to minutes for this bulb. One review suggests 20 to 60 J in total for a calf.",
+   "care": "Skip a calf that is newly swollen and painful until it has been checked.",
+   "z": [
+    [
+     "b",
+     -9,
+     146,
+     5.5,
+     13
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "calf",
+   "min": 5,
+   "overlaps": []
+  },
+  "calfR": {
+   "name": "Right calf",
+   "mode": "both",
+   "light": "",
+   "ev": "weak",
+   "why": "Possible help with exercise fatigue or soreness. An ongoing circulation benefit is unproven.",
+   "study": "Sports studies dose in total joules per muscle, mostly right before exercise, with probes or clusters. That does not convert to minutes for this bulb. One review suggests 20 to 60 J in total for a calf.",
+   "care": "Skip a calf that is newly swollen and painful until it has been checked.",
+   "z": [
+    [
+     "b",
+     9,
+     146,
+     5.5,
+     13
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "calf",
+   "min": 5,
+   "overlaps": []
+  },
+  "crown": {
+   "name": "Crown of scalp",
+   "mode": "both",
+   "light": "b",
+   "ev": "weak",
+   "why": "Some gain in hair density for pattern hair loss, seen at 16 weeks with dedicated red devices. Take a photo now and compare at four months.",
+   "study": "The hair trials used red light (655 nm), 25 minutes every other day at a very low 2.4 mW/cm², about 3.5 J/cm².",
+   "care": "Red + NIR includes the red the hair trials used; the NIR adds nothing proven for hair. Part your hair the same way each time.",
+   "z": [
+    [
+     "b",
+     0,
+     13,
+     9,
+     5
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "scalp",
+   "min": 8,
+   "overlaps": []
+  },
+  "footL": {
+   "name": "Left foot",
+   "mode": "both",
+   "light": "",
+   "ev": "none",
+   "why": "No established benefit for healthy feet. Fully optional.",
+   "study": "No human protocol found for this use with a bulb like this, so there is no evidence-based length.",
+   "care": "Keep the bulb supported and follow its clearance instructions.",
+   "z": [
+    [
+     "f",
+     10,
+     179,
+     7,
+     4
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "foot",
+   "min": 5,
+   "overlaps": []
+  },
+  "footR": {
+   "name": "Right foot",
+   "mode": "both",
+   "light": "",
+   "ev": "none",
+   "why": "No established benefit for healthy feet. Fully optional.",
+   "study": "No human protocol found for this use with a bulb like this, so there is no evidence-based length.",
+   "care": "Keep the bulb supported and follow its clearance instructions.",
+   "z": [
+    [
+     "f",
+     -10,
+     179,
+     7,
+     4
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "foot",
+   "min": 5,
+   "overlaps": []
+  },
+  "extra": {
+   "name": "Chest or calves",
+   "mode": "both",
+   "light": "",
+   "ev": "weak",
+   "why": "One optional extra recovery pass. Pick whichever feels like it needs it.",
+   "study": "Sports studies dose in total joules per muscle, mostly right before exercise, with probes or clusters. That does not convert to minutes for this bulb.",
+   "care": "One five-minute timer, not one per side.",
+   "z": [
+    [
+     "f",
+     10,
+     57,
+     9,
+     8
+    ],
+    [
+     "f",
+     -10,
+     57,
+     9,
+     8
+    ],
+    [
+     "b",
+     -9,
+     146,
+     5.5,
+     13
+    ],
+    [
+     "b",
+     9,
+     146,
+     5.5,
+     13
+    ]
+   ],
+   "origin": "extension-1.1.1",
+   "stack": "trunk",
+   "min": 5,
+   "overlaps": [
+    "chestL",
+    "chestR"
+   ]
+  },
+  "kidneyL": {
+   "name": "Left kidney area",
+   "mode": "both",
+   "light": "",
+   "ev": "none",
+   "why": "No established benefit for a healthy kidney. The skin and outer back muscle take the light; the kidney itself is too deep.",
+   "study": "Kidney research with light is animal and early-stage work, with the light delivered in ways a bulb on the back does not match.",
+   "care": "This is not a treatment for a kidney problem. Pain in the flank, fever or blood in the urine needs a doctor.",
+   "z": [
+    [
+     "b",
+     -8,
+     83,
+     6.5,
+     9
+    ]
+   ],
+   "stack": "flank",
+   "min": 10,
+   "overlaps": [],
+   "origin": "gameplan",
+   "sources": [
+    "ckd-review-2022",
+    "kidney-ultrasound-2017",
+    "kidney-ct-2022"
+   ]
+  },
+  "kidneyR": {
+   "name": "Right kidney area",
+   "mode": "both",
+   "light": "",
+   "ev": "none",
+   "why": "No established benefit for a healthy kidney. The skin and outer back muscle take the light; the kidney itself is too deep.",
+   "study": "Kidney research with light is animal and early-stage work, with the light delivered in ways a bulb on the back does not match.",
+   "care": "This is not a treatment for a kidney problem. Pain in the flank, fever or blood in the urine needs a doctor.",
+   "z": [
+    [
+     "b",
+     8,
+     83,
+     6.5,
+     9
+    ]
+   ],
+   "stack": "flank",
+   "min": 10,
+   "overlaps": [],
+   "origin": "gameplan",
+   "sources": [
+    "ckd-review-2022",
+    "kidney-ultrasound-2017",
+    "kidney-ct-2022"
+   ]
+  }
+ }
+}

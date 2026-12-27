@@ -1,0 +1,47 @@
+{
+ "model": "MITO LIGHT Bulb 4.0",
+ "bands": {
+  "red": [
+   630,
+   660,
+   670
+  ],
+  "nir": [
+   810,
+   830,
+   850
+  ]
+ },
+ "irradiance_mw_cm2": 65,
+ "at_cm": 15,
+ "beam_deg": 30,
+ "face_cm": 12.1,
+ "band_split": {
+  "red": 0.5,
+  "nir": 0.5,
+  "basis": "assumed"
+ },
+ "maker_limits": {
+  "cm": [
+   15,
+   50
+  ],
+  "session_min": [
+   10,
+   20
+  ],
+  "single_max_min": 20,
+  "day_max_min": 30
+ },
+ "lights": {
+  "a": {
+   "name": "Mounted light",
+   "factor": 1.0
+  },
+  "b": {
+   "name": "Corded bulb",
+   "factor": 1.0
+  }
+ },
+ "source": "mitolight-bulb-4"
+}

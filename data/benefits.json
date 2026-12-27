@@ -1,0 +1,152 @@
+{
+ "face": {
+  "headline": "Smoother-looking skin",
+  "sub": "Slightly softer fine lines and a more even texture. The change is modest and takes weeks of steady use.",
+  "when": "Compare photos after 8 to 15 weeks.",
+  "layer": 0,
+  "care": "Wear the goggles that came with the bulb, even on red only.",
+  "nir": "The face benefit here comes from red light. There is no study in this app behind near-infrared alone, so treat it as an experiment."
+ },
+ "forehead": {
+  "headline": "Smoother-looking skin",
+  "sub": "Slightly softer fine lines and a more even texture. The change is modest and takes weeks of steady use.",
+  "when": "Compare photos after 8 to 15 weeks.",
+  "layer": 0,
+  "care": "Wear the goggles that came with the bulb, even on red only.",
+  "nir": "The face benefit here comes from red light. There is no study in this app behind near-infrared alone, so treat it as an experiment."
+ },
+ "cheekL": {
+  "headline": "Smoother-looking skin",
+  "sub": "Slightly softer fine lines and a more even texture. The change is modest and takes weeks of steady use.",
+  "when": "Compare photos after 8 to 15 weeks.",
+  "layer": 0,
+  "care": "Wear the goggles that came with the bulb, even on red only.",
+  "nir": "The face benefit here comes from red light. There is no study in this app behind near-infrared alone, so treat it as an experiment."
+ },
+ "cheekR": {
+  "headline": "Smoother-looking skin",
+  "sub": "Slightly softer fine lines and a more even texture. The change is modest and takes weeks of steady use.",
+  "when": "Compare photos after 8 to 15 weeks.",
+  "layer": 0,
+  "care": "Wear the goggles that came with the bulb, even on red only.",
+  "nir": "The face benefit here comes from red light. There is no study in this app behind near-infrared alone, so treat it as an experiment."
+ },
+ "neckF": {
+  "headline": "Possibly smoother neck skin",
+  "sub": "Neck lines may soften a little. The studies used a device made for the neck, so your result may differ.",
+  "when": "If it works for you, expect it after 8 to 12 weeks.",
+  "layer": 0,
+  "care": "Your thyroid sits here. If you have a thyroid condition or a lump, ask a doctor first.",
+  "nir": "The neck studies used red, some with near-infrared added. Near-infrared alone is an experiment."
+ },
+ "chestL": {
+  "headline": "Muscles that may recover faster",
+  "sub": "You may feel less sore and tired after training. The light reaches the outer part of the muscle, not the deep part.",
+  "when": "No reliable timing yet. Most sports studies used the light right before exercise.",
+  "layer": 2,
+  "care": "Left and right overlap in the middle, so that skin gets light twice if you do both."
+ },
+ "chestR": {
+  "headline": "Muscles that may recover faster",
+  "sub": "You may feel less sore and tired after training. The light reaches the outer part of the muscle, not the deep part.",
+  "when": "No reliable timing yet. Most sports studies used the light right before exercise.",
+  "layer": 2,
+  "care": "Left and right overlap in the middle, so that skin gets light twice if you do both."
+ },
+ "shoulderL": {
+  "headline": "Muscles that may recover faster",
+  "sub": "You may feel less sore and tired after training. The light reaches the outer part of the muscle, not the deep part.",
+  "when": "No reliable timing yet. Most sports studies used the light right before exercise.",
+  "layer": 2
+ },
+ "shoulderR": {
+  "headline": "Muscles that may recover faster",
+  "sub": "You may feel less sore and tired after training. The light reaches the outer part of the muscle, not the deep part.",
+  "when": "No reliable timing yet. Most sports studies used the light right before exercise.",
+  "layer": 2
+ },
+ "extra": {
+  "headline": "Muscles that may recover faster",
+  "sub": "You may feel less sore and tired after training. The light reaches the outer part of the muscle, not the deep part.",
+  "when": "No reliable timing yet. Most sports studies used the light right before exercise.",
+  "layer": 2
+ },
+ "calfL": {
+  "headline": "Fresher legs after training",
+  "sub": "Your calves may feel less tired or sore after exercise.",
+  "when": "No reliable timing yet. Most sports studies used the light right before exercise.",
+  "layer": 2
+ },
+ "calfR": {
+  "headline": "Fresher legs after training",
+  "sub": "Your calves may feel less tired or sore after exercise.",
+  "when": "No reliable timing yet. Most sports studies used the light right before exercise.",
+  "layer": 2
+ },
+ "crown": {
+  "headline": "Fuller-looking hair over time",
+  "sub": "Thinning hair on the crown may get a little denser. Studies saw this with red-light devices made for hair.",
+  "when": "Around 16 weeks. Take a photo now to compare.",
+  "layer": 1,
+  "care": "Part your hair so the light reaches the scalp. Keep the beam out of your eyes.",
+  "nir": "The hair studies used red light. Near-infrared alone has not been shown to help hair."
+ },
+ "neckB": {
+  "headline": "More blood flow in your skin",
+  "sub": "A short circulation boost where the light lands. It has not been shown to help nerves or stiffness.",
+  "when": "During the session and for a while after. No lasting benefit has been shown here.",
+  "layer": 0,
+  "boost": true
+ },
+ "bellyTop": {
+  "headline": "More blood flow in your skin",
+  "sub": "A short circulation boost where the light lands. It does not burn belly fat or work your core.",
+  "when": "During the session and for a while after. No lasting benefit has been shown here.",
+  "layer": 0,
+  "boost": true,
+  "care": "Upper and lower belly overlap, so that skin gets light twice if you do both."
+ },
+ "bellyBottom": {
+  "headline": "More blood flow in your skin",
+  "sub": "A short circulation boost where the light lands. It does not burn belly fat or work your core.",
+  "when": "During the session and for a while after. No lasting benefit has been shown here.",
+  "layer": 0,
+  "boost": true,
+  "care": "Upper and lower belly overlap, so that skin gets light twice if you do both."
+ },
+ "pelvic": {
+  "headline": "More blood flow in your skin",
+  "sub": "A short circulation boost where the light lands. It has not been shown to help fertility or testosterone.",
+  "when": "During the session and for a while after. No lasting benefit has been shown here.",
+  "layer": 0,
+  "boost": true
+ },
+ "footL": {
+  "headline": "More blood flow in your skin",
+  "sub": "A short circulation boost where the light lands. Nothing beyond that has been shown for healthy feet.",
+  "when": "During the session and for a while after. No lasting benefit has been shown here.",
+  "layer": 0,
+  "boost": true
+ },
+ "footR": {
+  "headline": "More blood flow in your skin",
+  "sub": "A short circulation boost where the light lands. Nothing beyond that has been shown for healthy feet.",
+  "when": "During the session and for a while after. No lasting benefit has been shown here.",
+  "layer": 0,
+  "boost": true
+ },
+ "kidneyL": {
+  "headline": "More blood flow in your skin",
+  "sub": "A short circulation boost for the skin on your back. The light does not get as deep as your kidney, so expect nothing there.",
+  "when": "During the session and for a while after. No lasting benefit has been shown here.",
+  "layer": 0,
+  "boost": true
+ },
+ "kidneyR": {
+  "headline": "More blood flow in your skin",
+  "sub": "A short circulation boost for the skin on your back. The light does not get as deep as your kidney, so expect nothing there.",
+  "when": "During the session and for a while after. No lasting benefit has been shown here.",
+  "layer": 0,
+  "boost": true
+ }
+}

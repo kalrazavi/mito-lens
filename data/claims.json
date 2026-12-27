@@ -1,0 +1,150 @@
+[
+ {
+  "phase": "idle",
+  "when": null,
+  "label": "model",
+  "text": "Preview: at {cm} cm for {min} min, the skin surface would take about {surf} J/cm². Press Start when the lamp is on.",
+  "sources": [
+   "mitolight-bulb-4"
+  ]
+ },
+ {
+  "phase": "on",
+  "when": null,
+  "label": "model",
+  "text": "The first {bands} photons are arriving. Most stop in the first few millimetres.",
+  "sources": [
+   "kaub-2022"
+  ]
+ },
+ {
+  "phase": "on",
+  "when": "light",
+  "label": "hypothesis",
+  "text": "In theory they are absorbed inside the mitochondria, mainly by complex IV, the enzyme that uses your oxygen.",
+  "sources": [
+   "hamblin-2016"
+  ]
+ },
+ {
+  "phase": "priming",
+  "when": "light",
+  "label": "hypothesis",
+  "text": "In theory nitric oxide is being knocked off complex IV, so electrons can move down the chain faster.",
+  "sources": [
+   "hamblin-2016"
+  ]
+ },
+ {
+  "phase": "priming",
+  "when": "light",
+  "label": "hypothesis",
+  "text": "This step is the leading idea, not a proven one: a 2020 review found no reliable demonstration of it.",
+  "sources": [
+   "quirk-2020"
+  ]
+ },
+ {
+  "phase": "charging",
+  "when": "light",
+  "label": "model",
+  "text": "The {layer} has taken {dose} J/cm² so far. {statetext}",
+  "sources": [
+   "kaub-2022",
+   "zein-2018"
+  ]
+ },
+ {
+  "phase": "charging",
+  "when": "light",
+  "label": "hypothesis",
+  "text": "In theory its mitochondria are running a stronger proton current now, which is what drives ATP output later.",
+  "sources": [
+   "hamblin-2016"
+  ]
+ },
+ {
+  "phase": "charging",
+  "when": "nir",
+  "label": "people",
+  "text": "NIR likely raises blood flow in the lit skin. On the wrist it rose 27% after 5 minutes.",
+  "sources": [
+   "microcirculation-2020"
+  ]
+ },
+ {
+  "phase": "charging",
+  "when": "redonly",
+  "label": "people",
+  "text": "Red light alone did not raise blood flow in the wrist study, so none is shown.",
+  "sources": [
+   "microcirculation-2020"
+  ]
+ },
+ {
+  "phase": "carry",
+  "when": "nir",
+  "label": "people",
+  "text": "The light is off, but blood flow keeps climbing for about 20 minutes. In the wrist study it reached 54% above baseline.",
+  "sources": [
+   "microcirculation-2020"
+  ]
+ },
+ {
+  "phase": "carry",
+  "when": "light",
+  "label": "lab",
+  "text": "The ATP rise has barely started. In muscle cells it peaked 3 to 6 hours after the light.",
+  "sources": [
+   "ferraresi-2015"
+  ]
+ },
+ {
+  "phase": "wave",
+  "when": "light",
+  "label": "lab",
+  "text": "In theory the ATP wave is building in the {layer}. In muscle cells the peak came 3 to 6 hours after the light.",
+  "sources": [
+   "ferraresi-2015"
+  ]
+ },
+ {
+  "phase": "wave",
+  "when": "light",
+  "label": "lab",
+  "text": "Short bursts of signalling molecules are thought to switch on repair and growth genes in these hours.",
+  "sources": [
+   "hamblin-2016"
+  ]
+ },
+ {
+  "phase": "tail",
+  "when": "light",
+  "label": "lab",
+  "text": "The effect is fading toward baseline. In one cell study, 660 nm red kept ATP raised for at least 24 hours.",
+  "sources": [
+   "pbm-660-980-2021"
+  ]
+ },
+ {
+  "phase": "any",
+  "when": "unreached",
+  "label": "model",
+  "text": "Light does not reach the {layer} in any useful amount: {dose} J/cm², against a range that starts at 1. No direct effect is expected.",
+  "sources": [
+   "kaub-2022",
+   "zein-2018"
+  ]
+ },
+ {
+  "phase": "any",
+  "when": "kidney",
+  "label": "model",
+  "text": "Your kidney sits 3.5 to 7 cm down. It gets about {kidney} J/cm² of the {surf} J/cm² on your skin.",
+  "sources": [
+   "kidney-ultrasound-2017",
+   "kidney-ct-2022",
+   "kaub-2022"
+  ]
+ }
+]

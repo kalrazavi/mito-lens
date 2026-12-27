@@ -1,0 +1,262 @@
+{
+ "basis": "Typical adult depths in mm. Assumed, except kidney depth and back skin (sourced).",
+ "stacks": {
+  "face": [
+   {
+    "name": "Dermis",
+    "tissue": "skin",
+    "top": 0.1,
+    "probe": 1,
+    "bottom": 1.6
+   },
+   {
+    "name": "Fat",
+    "tissue": "fat",
+    "top": 1.6,
+    "probe": 2,
+    "bottom": 4.6
+   },
+   {
+    "name": "Face muscle",
+    "tissue": "muscle",
+    "top": 4.6,
+    "probe": 5,
+    "bottom": 8.6
+   }
+  ],
+  "neck_front": [
+   {
+    "name": "Skin",
+    "tissue": "skin",
+    "top": 0,
+    "probe": 1,
+    "bottom": 1.3
+   },
+   {
+    "name": "Fat",
+    "tissue": "fat",
+    "top": 1.3,
+    "probe": 3,
+    "bottom": 4.3
+   },
+   {
+    "name": "Strap muscles",
+    "tissue": "muscle",
+    "top": 4.3,
+    "probe": 5,
+    "bottom": 9.5
+   },
+   {
+    "name": "Thyroid",
+    "tissue": "organ",
+    "top": 9.5,
+    "probe": 10,
+    "bottom": 25
+   }
+  ],
+  "neck_back": [
+   {
+    "name": "Skin",
+    "tissue": "skin",
+    "top": 0,
+    "probe": 2,
+    "bottom": 2.5
+   },
+   {
+    "name": "Fat",
+    "tissue": "fat",
+    "top": 2.5,
+    "probe": 5,
+    "bottom": 7.5
+   },
+   {
+    "name": "Neck muscle",
+    "tissue": "muscle",
+    "top": 7.5,
+    "probe": 10,
+    "bottom": 37
+   }
+  ],
+  "scalp": [
+   {
+    "name": "Skin",
+    "tissue": "skin",
+    "top": 0,
+    "probe": 1.5,
+    "bottom": 1.5
+   },
+   {
+    "name": "Hair follicles",
+    "tissue": "follicle",
+    "top": 1.5,
+    "probe": 3.5,
+    "bottom": 4.5
+   },
+   {
+    "name": "Skull surface",
+    "tissue": "bone",
+    "top": 4.5,
+    "probe": 6,
+    "bottom": 12,
+    "unmodelled": "Bone is not modelled, so nothing is claimed below this line."
+   }
+  ],
+  "trunk": [
+   {
+    "name": "Skin",
+    "tissue": "skin",
+    "top": 0,
+    "probe": 2,
+    "bottom": 2
+   },
+   {
+    "name": "Fat",
+    "tissue": "fat",
+    "top": 2,
+    "probe": 5,
+    "bottom": 8
+   },
+   {
+    "name": "Outer muscle",
+    "tissue": "muscle",
+    "top": 8,
+    "probe": 10,
+    "bottom": 15
+   },
+   {
+    "name": "Deep muscle",
+    "tissue": "muscle",
+    "top": 15,
+    "probe": 20,
+    "bottom": 30
+   }
+  ],
+  "abdomen": [
+   {
+    "name": "Skin",
+    "tissue": "skin",
+    "top": 0,
+    "probe": 2,
+    "bottom": 2
+   },
+   {
+    "name": "Fat",
+    "tissue": "fat",
+    "top": 2,
+    "probe": 10,
+    "bottom": 18
+   },
+   {
+    "name": "Belly muscle",
+    "tissue": "muscle",
+    "top": 18,
+    "probe": 20,
+    "bottom": 30
+   },
+   {
+    "name": "Organs",
+    "tissue": "organ",
+    "top": 30,
+    "probe": 35,
+    "bottom": 60
+   }
+  ],
+  "calf": [
+   {
+    "name": "Skin",
+    "tissue": "skin",
+    "top": 0,
+    "probe": 1.5,
+    "bottom": 1.5
+   },
+   {
+    "name": "Fat",
+    "tissue": "fat",
+    "top": 1.5,
+    "probe": 5,
+    "bottom": 6.5
+   },
+   {
+    "name": "Outer calf muscle",
+    "tissue": "muscle",
+    "top": 6.5,
+    "probe": 10,
+    "bottom": 16
+   },
+   {
+    "name": "Deep calf muscle",
+    "tissue": "muscle",
+    "top": 16,
+    "probe": 20,
+    "bottom": 46
+   }
+  ],
+  "foot": [
+   {
+    "name": "Skin",
+    "tissue": "skin",
+    "top": 0,
+    "probe": 1.5,
+    "bottom": 1.5
+   },
+   {
+    "name": "Tendons",
+    "tissue": "tendon",
+    "top": 2.5,
+    "probe": 3.5,
+    "bottom": 5.5
+   },
+   {
+    "name": "Bone surface",
+    "tissue": "bone",
+    "top": 5.5,
+    "probe": 6,
+    "bottom": 12
+   }
+  ],
+  "flank": [
+   {
+    "name": "Skin",
+    "tissue": "skin",
+    "top": 0,
+    "probe": 3,
+    "bottom": 3
+   },
+   {
+    "name": "Fat",
+    "tissue": "fat",
+    "top": 3,
+    "probe": 8,
+    "bottom": 13
+   },
+   {
+    "name": "Outer back muscle",
+    "tissue": "muscle",
+    "top": 13,
+    "probe": 13,
+    "bottom": 22
+   },
+   {
+    "name": "Deep back muscle",
+    "tissue": "muscle",
+    "top": 22,
+    "probe": 25,
+    "bottom": 33
+   },
+   {
+    "name": "Kidney surface",
+    "tissue": "organ",
+    "top": 35,
+    "probe": 35,
+    "bottom": 45
+   },
+   {
+    "name": "Kidney centre",
+    "tissue": "organ",
+    "top": 45,
+    "probe": 70,
+    "bottom": 90
+   }
+  ]
+ }
+}

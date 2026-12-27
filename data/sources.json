@@ -1,0 +1,77 @@
+{
+ "mitolight-bulb-4": {
+  "title": "MITO LIGHT Bulb 4.0 product page",
+  "url": "https://www.mitolight.com/mito-light-bulb-4-0/",
+  "year": 2026
+ },
+ "kaub-2022": {
+  "title": "Light energy absorbed in the first 10 mm of tissue",
+  "url": "https://epub.ub.uni-muenchen.de/106622/1/biomedicines-10-03204-v2.pdf",
+  "year": 2022
+ },
+ "esnouf-2007": {
+  "title": "850 nm laser in human skin",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18077939/",
+  "year": 2007
+ },
+ "skin-optics-633-830": {
+  "title": "633 and 830 nm light in layered skin",
+  "url": "https://aj.tubitak.gov.tr/physics/issues/fiz-19-43-3/fiz-43-3-8-1902-8.pdf",
+  "year": 2019
+ },
+ "skin-review-2023": {
+  "title": "Optical properties of human skin in vivo",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10368038/",
+  "year": 2023
+ },
+ "hamblin-2016": {
+  "title": "Proposed mechanisms of photobiomodulation",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215870/",
+  "year": 2016
+ },
+ "quirk-2020": {
+  "title": "What lies at the heart of photobiomodulation",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7495914",
+  "year": 2020
+ },
+ "huang-2009": {
+  "title": "Biphasic dose response in low level light therapy",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2790317/",
+  "year": 2009
+ },
+ "zein-2018": {
+  "title": "Review of light parameters and efficacy",
+  "url": "https://proceedings.spiedigitallibrary.org/journals/journal-of-biomedical-optics/volume-23/issue-12/120901/Review-of-light-parameters-and-photobiomodulation-efficacy--dive-into/10.1117/1.JBO.23.12.120901.full",
+  "year": 2018
+ },
+ "ferraresi-2015": {
+  "title": "ATP in muscle cells peaks 3 to 6 h after light",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/25443662/",
+  "year": 2015
+ },
+ "pbm-660-980-2021": {
+  "title": "660 nm response lasts longer than 980 nm",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33998008/",
+  "year": 2021
+ },
+ "microcirculation-2020": {
+  "title": "Microcirculation after light, randomised study",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32064652/",
+  "year": 2020
+ },
+ "kidney-ultrasound-2017": {
+  "title": "Skin to kidney distance, ultrasound",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6029337/table/T1",
+  "year": 2017
+ },
+ "kidney-ct-2022": {
+  "title": "Kidney depth by CT",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9732691/table/t2",
+  "year": 2022
+ },
+ "ckd-review-2022": {
+  "title": "Light and chronic kidney disease, review",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9320354/",
+  "year": 2022
+ }
+}
