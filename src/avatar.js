@@ -22,7 +22,7 @@
     c=mix(c,vC.rgb,vC.a*.75); a=max(a,vC.a*.7);
     float d=distance(vP,spot.xyz), r=spot.w; if(r>0.){ float s=smoothstep(r,r*.35,d); vec3 lamp=lampc; float edge=smoothstep(1.1,.2,abs(d-r));
       c=mix(c,lamp*(.55+.7*key)+vec3(.35,.08,.02),s*(.32+.5*on)); c+=vec3(1.,.42,.3)*edge*(.5+.5*on);
-      if(on>.5){ float w=fract((d-time*9.)/16.); float ring=smoothstep(.0,.12,w)*smoothstep(.42,.12,w)*smoothstep(r*3.4,r*.6,d); c+=vec3(1.,.62,.2)*ring*.8; a=max(a,ring*.8); }
+      if(on>.5){ float w=fract((d-time*26.)/16.); float ring=smoothstep(.0,.12,w)*smoothstep(.42,.12,w)*smoothstep(r*3.4,r*.6,d); c+=vec3(1.,.62,.2)*ring*.8; a=max(a,ring*.8); }
       a=max(a,max(s*.86,edge*.9)); }
     d=distance(vP,hov.xyz); r=hov.w; if(r>0.){ float s=smoothstep(r,0.,d), e=smoothstep(.9,.1,abs(d-r)); c+=vec3(1.,.3,.2)*(s*.4+e*.7); a=max(a,max(s*.6,e*.8)); }
     o=vec4(c,a); }`;
@@ -51,18 +51,26 @@
     for (let i = 0; i <= K; i++) { const c = Math.cos(i / K * 6.2832), s = Math.sin(i / K * 6.2832); for (const [o, r, e] of [[q, 6, 0], [p, S.spot.r, 1]]) { v.push(...o.map((x, k) => x + (a[k] * c + b[k] * s) * r)); m.push(e, i / K, 0); } if (i < K) f.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
     if (M.cone) gl.deleteVertexArray(M.cone.a); M.cone = vao(new Float32Array(v), new Float32Array(m), new Uint32Array(f)); }
 
-  function render() {
+  // the organs and bones only change when the view does: draw them once, keep the picture, stamp it under the skin
+  let kept = null;
+  function organs(a, draw) { gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.uniform1f(a.u.body, 0); gl.vertexAttrib4f(2, 0, 0, 0, 0); for (const k in COLS) { gl.uniform4f(a.u.col, ...COLS[k], 1); draw(M[k]); } gl.enable(gl.CULL_FACE); }
+  function keep(a, draw) { const w = cv.width, h = cv.height, key = [w, h, S.shift, cam.yaw, cam.pitch, cam.zoom, cam.cy, cam.cx].join(); if (kept?.key === key) return;
+    if (!kept || kept.w !== w || kept.h !== h) { if (kept) { gl.deleteFramebuffer(kept.f); gl.deleteFramebuffer(kept.o); gl.deleteRenderbuffer(kept.c); gl.deleteRenderbuffer(kept.d); gl.deleteTexture(kept.t); }
+      const n = Math.min(4, gl.getParameter(gl.MAX_SAMPLES)), rb = (fmt, at) => { const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, fmt, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, at, gl.RENDERBUFFER, r); return r; };
+      kept = { w, h, f: gl.createFramebuffer(), o: gl.createFramebuffer(), t: gl.createTexture() }; gl.bindFramebuffer(gl.FRAMEBUFFER, kept.f); kept.c = rb(gl.RGBA8, gl.COLOR_ATTACHMENT0); kept.d = rb(gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT);
+      gl.bindTexture(gl.TEXTURE_2D, kept.t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, w, h); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER, kept.o); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, kept.t, 0); }
+    kept.key = key; gl.bindFramebuffer(gl.FRAMEBUFFER, kept.f); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); organs(a, draw); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, kept.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, kept.o); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+  function render(moving) {
     const { m, R } = mats(cam), a = P.main; gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.useProgram(a.p);
     gl.uniformMatrix4fv(a.u.mvp, false, m); gl.uniformMatrix3fv(a.u.rot, false, R); gl.uniform1f(a.u.time, t % 1000); gl.uniform1f(a.u.on, S.on ? 1 : 0); gl.uniform3f(a.u.lampc, ...S.col); const s = S.spot, h = S.hover; gl.uniform4f(a.u.spot, ...(s ? [...s.p, s.r] : [0, 0, 0, 0])); gl.uniform4f(a.u.hov, ...(h ? [...h.p, h.r] : [0, 0, 0, 0]));
     const draw = (o) => { gl.bindVertexArray(o.a); gl.drawElements(gl.TRIANGLES, o.n, gl.UNSIGNED_INT, 0); };
-    if (S.inside) { gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.uniform1f(a.u.body, 0); gl.vertexAttrib4f(2, 0, 0, 0, 0); for (const k in COLS) { let c = COLS[k]; if (k === 'heart' ) { const b = 1 + .14 * Math.max(0, Math.sin(t * 6.6)); c = c.map((x) => x * b); } gl.uniform4f(a.u.col, ...c, 1); draw(M[k]); } gl.enable(gl.CULL_FACE); }
+    if (S.inside) { if (moving) organs(a, draw); else { keep(a, draw); gl.useProgram(P.pic.p); gl.bindVertexArray(null); gl.bindTexture(gl.TEXTURE_2D, kept.t); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.useProgram(a.p); } }
     gl.uniform1f(a.u.body, 1); gl.uniform4f(a.u.col, 1, 1, 1, S.inside ? .34 : 1); gl.colorMask(false, false, false, false); if (S.inside) gl.clear(gl.DEPTH_BUFFER_BIT); draw(M.body); gl.colorMask(true, true, true, true); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); draw(M.body);
     if (S.on && M.cone) { gl.useProgram(P.cone.p); gl.disable(gl.CULL_FACE); gl.depthMask(false); gl.blendFunc(gl.ONE, gl.ONE); gl.uniformMatrix4fv(P.cone.u.mvp, false, m); gl.uniform1f(P.cone.u.on, 1); gl.uniform3f(P.cone.u.lampc, ...S.col); gl.uniform1f(P.cone.u.time, t % 1000); draw(M.cone); }
     gl.bindVertexArray(null);
   }
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  function loop(now) { raf = 0; if (document.hidden || !W) return; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; if (now < hold) return go(); let far = 0; const k = 1 - Math.exp(-dt * (drag ? 22 : 5)); for (const q in goal) { const d = goal[q] - cam[q]; if (Math.abs(d) > (q[0] === 'c' ? .02 : .0004)) { cam[q] += d * k; far = 1; } else cam[q] = goal[q]; }
-    const live = S.on && !still.matches; if (live) t += dt; if (far || dirty || live) { dirty = false; render(); slow = slow * .95 + (dt > .024 ? .05 : 0); if (slow > .6 && dpr > 1) { dpr = Math.max(1, dpr * .75); slow = 0; size(true); } go(); } }
+  function loop(now) { raf = 0; if (document.hidden || !W) return; const dt = Math.min(.12, (now - last) / 1000 || .016); last = now; if (now < hold) return go(); let far = 0; const k = 1 - Math.exp(-dt * (drag ? 30 : 10)); for (const q in goal) { const d = goal[q] - cam[q]; if (Math.abs(d) > (q[0] === 'c' ? .02 : .0004)) { cam[q] += d * k; far = 1; } else cam[q] = goal[q]; }
+    const live = S.on; if (live) t += dt; if (far || dirty || live) { dirty = false; render(far); slow = slow * .95 + (dt > .03 ? .05 : 0); if (slow > .6 && dpr > 1) { dpr = Math.max(1, dpr * .75); slow = 0; size(true); } go(); } }
   const go = () => { if (!raf) raf = requestAnimationFrame(loop); }, touch = () => { dirty = true; if (!raf) last = performance.now(); go(); };
   const size = (force) => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || (!force && w === W && h === H)) return; W = w; H = h; cv.width = w * dpr; cv.height = h * dpr; touch(); };
   let drag = null, hold = 0; const map = new Map();
@@ -71,7 +79,9 @@
     async init(canvas, on) {
       cv = canvas; dpr = Math.min(1.5, devicePixelRatio || 1); gl = cv.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: false, powerPreference: 'default' }); if (!gl) throw Error('no WebGL');
       const b = await (await fetch('body.bin')).arrayBuffer(), hl = new DataView(b).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, hl))); let o = 4 + hl;
-      P.main = prog(VS, FS, ['p', 'n', 'c']); P.cone = prog(CV, CF, ['p', 'n']);
+      P.main = prog(VS, FS, ['p', 'n', 'c']); P.cone = prog(CV, CF, ['p', 'n']); P.pic = prog(`#version 300 es
+  void main(){ gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.); }`, `#version 300 es
+  precision highp float; uniform sampler2D pic; out vec4 o; void main(){ o=texelFetch(pic,ivec2(gl_FragCoord.xy),0); }`, []);
       for (const [k, nv, nf] of head) { const v = Float32Array.from(new Int16Array(b, o, nv * 3), (x) => x / 100); o += Math.ceil(nv * 6 / 4) * 4; const f = new Uint32Array(b, o, nf * 3); o += nf * 12; const n = normals(v, f); if (k === 'body') { V = v; N = n; F = f; hot = new Uint8Array(nv * 4); } M[k] = vao(v, n, f, k === 'body' ? hot : null); }
       fig = Array.from({ length: V.length / 3 }, (_, i) => { const z = N[i * 3 + 2]; return [toFig(V[i * 3], V[i * 3 + 1], 'f'), toFig(V[i * 3], V[i * 3 + 1], 'b'), z]; });
       new ResizeObserver(() => size()).observe(cv); size(); document.addEventListener('visibilitychange', () => document.hidden || touch());

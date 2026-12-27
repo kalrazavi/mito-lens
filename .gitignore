@@ -1,0 +1,6 @@
+.DS_Store
+build/
+_to_delete/
+__pycache__/
+*.tgz
+*.raw

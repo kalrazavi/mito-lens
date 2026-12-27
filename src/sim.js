@@ -35,7 +35,9 @@
     const running = s && s.start && now >= s.start;
     const sec = running ? clamp((Math.min(now, s.end) - s.start) / 1000, 0, 1e6) : 0;
     const full = s && s.start ? (s.end - s.start) / 1000 : (s ? s.min * 60 : 0);
-    const mm = layer.probe, dose = layerDose(dev, m, s, mm, sec), projected = layerDose(dev, m, s, mm, full).total;
+    const mm = layer.probe, dose = layerDose(dev, m, s, mm, sec); let before = 0;
+    for (const q of s?.prior || []) before += layerDose(dev, m, q, mm, (q.end - q.start) / 1000).total;      // light this spot already got in the last 24 hours
+    dose.total += before; const projected = layerDose(dev, m, s, mm, full).total + before;
     const state = layerState(m, dose.total, projected), on = running && now < s.end;
     const r = { mm, dose, projected, state, on, sec, unblock: 0, activity: 0, flow: 0, atp: 0, reach: 0 };
     const ir = irradiance(dev, s);
@@ -60,10 +62,11 @@
 
   // The sentences for the readout: [{ text, label, sources }]
   function narrate(claims, dev, m, s, layers, layer, now) {
-    const ph = phase(s, now), x = indices(dev, m, s, layer, now), sec = s.start ? x.sec : s.min * 60;
+    const ph = phase(s, now), x = indices(dev, m, s, layer, now);
     const kid = layers.find((l) => /kidney surface/i.test(l.name));
+    const at = (mm) => (ph === 'idle' ? indices(dev, m, s, { probe: mm }, now).projected : indices(dev, m, s, { probe: mm }, now).dose.total);
     const f = { cm: s.cm, min: s.min, layer: layer.name.toLowerCase(), dose: fmt(ph === 'idle' ? x.projected : x.dose.total), statetext: STATE[x.state],
-      surf: fmt(layerDose(dev, m, s, 0, sec).total), kidney: kid ? fmt(layerDose(dev, m, s, kid.probe, sec).total) : '',
+      surf: fmt(at(0)), kidney: kid ? fmt(at(kid.probe)) : '',
       bands: { both: 'red and near-infrared', red: 'red', nir: 'near-infrared' }[s.mode] };
     const dark = x.state === 'unreached';
     const ok = { light: !dark, nir: s.mode !== 'red' && layer.tissue === 'skin', redonly: s.mode === 'red' && layer.tissue === 'skin', unreached: dark, kidney: !!kid && !(dark && layer === kid) };

@@ -5,6 +5,7 @@
 # developer tools): it has its own Dock icon, starts the Python program if needed and shows its page.
 set -e
 cd "$(dirname "$0")"
+grep -q 'let script = "mitolens.py"' src/launcher.swift || { echo "src/launcher.swift belongs to another app: not building"; exit 1; }
 APP="build/Mito Lens.app"
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp src/*.py src/*.js src/index.html LICENSE "$APP/Contents/Resources/"
@@ -29,7 +30,7 @@ cat > "$APP/Contents/Info.plist" <<'P'
 <key>CFBundleExecutable</key><string>Mito Lens</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.2</string>
+<key>CFBundleShortVersionString</key><string>1.5</string>
 <key>CFBundleVersion</key><string>2</string>
 <key>NSPrincipalClass</key><string>NSApplication</string>
 <key>NSHighResolutionCapable</key><true/>

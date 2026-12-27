@@ -44,7 +44,7 @@ const Alfred = window.Alfred = (() => {
         else if (e.t === 'delta') { const el = live[e.mid] ||= Object.assign(add('a', ''), { raw: '' }); el.raw += e.x; el.innerHTML = rich(el.raw); end(); }
         else if (e.t === 'status') status(e); else if (e.t === 'reset') { log().innerHTML = ''; drafts(App.st.drafts); }
         else if (e.t === 'fable') fable(e); else if (e.t === 'session') App.finish(e.session); else if (e.t === 'drafts') drafts(e.drafts); else if (e.t === 'notes') { App.st.notes = e.notes; memory(); }
-        else if (e.t === 'point') { if (e.d.region) App.select(e.d.region, Math.max(0, e.d.layer | 0)); if ([1, 2, 3].includes(e.d.zoom)) App.setZoom(e.d.zoom); } else show(e); };
+        else if (e.t === 'point') { if (e.d.region && (!App.st.run || App.st.run.region === e.d.region)) App.select(e.d.region, Math.max(0, e.d.layer | 0)); if ([1, 2, 3].includes(e.d.zoom)) App.setZoom(e.d.zoom); } else show(e); };
       fable({ job: App.st.fable }); $('fabx').onclick = () => api('/research/stop', {});
       $('alfb').onclick = () => toggle(); $('ax').onclick = () => toggle(false);
       $('askb').onclick = () => { const p = App.spot; $('ask').style.display = 'none'; toggle(true); api('/research', { place: 'this new spot', view: p.v, dx: p.dx, y: p.y }); };

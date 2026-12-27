@@ -79,8 +79,8 @@ def data():
 def state():
     s = read(p('state.json'), {})
     day = time.time() * 1000 - 864e5 * 2
-    return {'settings': s.get('settings', {}), 'ui': s.get('ui', {}), 'run': s.get('run'), 'sessions': [x for x in lines(p('sessions.jsonl')) if x.get('end', 0) > day],
-            'notes': notes(), 'changed': read(p('model.user.json'), {}), 'drafts': read(p('drafts.json'), {}), 'models': engine.MODELS, 'fable': FABLE.job, 'version': '1.2'}
+    return {'settings': s.get('settings', {}), 'ui': s.get('ui', {}), 'run': s.get('run'), 'cleared': s.get('cleared', {}), 'sessions': [x for x in lines(p('sessions.jsonl')) if x.get('end', 0) > day],
+            'notes': notes(), 'changed': read(p('model.user.json'), {}), 'drafts': read(p('drafts.json'), {}), 'models': engine.MODELS, 'fable': FABLE.job, 'version': '1.5'}
 
 
 def notes():
@@ -464,6 +464,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send({'run': run}) if run else self.no(400)
             if path == '/stop':
                 return self.send({'session': end_run()})
+            if path == '/reset':                   # a spot (or '*') starts fresh on the figure; the log and the daily minutes stay
+                run, done = read(p('state.json'), {}).get('run'), None
+                if run and b.get('id') in ('*', run['region']):
+                    done = end_run()
+                c = {} if b.get('id') == '*' else read(p('state.json'), {}).get('cleared', {})
+                c[str(b.get('id'))[:30]] = int(time.time() * 1000)
+                save_state(cleared=c)
+                return self.send({'cleared': c, 'session': done})
             if path == '/state':
                 save_state(**{k: b[k] for k in ('settings', 'ui') if isinstance(b.get(k), dict)})
                 return self.send({'ok': True})

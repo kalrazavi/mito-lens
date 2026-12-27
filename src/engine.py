@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # Copyright (c) 2026 Ali Razavi. All rights reserved. Owned and controlled solely by Ali Razavi: no licence check, no remote control, no backdoor. Terms: see the LICENSE file.
-"""Alfred's engine: starts the Claude Code engine that ships with the Claude desktop app and streams its answers.
+"""Alfred's engine, taken from Nexus: starts the Claude Code engine that ships with the Claude desktop app and streams its answers.
 Alfred is locked down here: web search runs, opening a web page asks Ali first, everything else is refused in code."""
 import glob, json, os, queue, subprocess, threading, time, uuid
 
@@ -348,6 +348,14 @@ class Engine:
 
 ENGINE = None
 LAST_SEEN = [time.time() + 90]
+
+
+# --- job cards: the same two files the Ali Autofill extension uses, read-only; marks go through its command file -----
+EXT = os.path.join(HOME, 'Documents', 'Claude', 'Job Applications', 'Claude CVS', 'autofill_extension')
+EXT_STATE = os.path.join(HOME, 'Downloads', 'Ali Autofill', 'alfred_state.json')      # written by the extension about once a minute
+CARD_KEYS = ('fit', 'uni', 'id', 'company', 'title', 'grade', 'gradewhy', 'band', 'p', 'ord', 'grp', 'pay', 'where', 'brief', 'added', 'side', 'tl', 'cv', 'clname', 'board')
+MARKS_WAIT = []                    # marks made in Nexus that the extension has not taken yet: [{'id','a','reason','at'}]
+MARKS_LOCK = threading.Lock()
 
 
 class Fable(Engine):

@@ -8,9 +8,14 @@
   const sprites = {};
   const glow = (col, r) => { const k = col + r; if (sprites[k]) return sprites[k]; const s = document.createElement('canvas'); s.width = s.height = r * 2; const g = s.getContext('2d'), q = g.createRadialGradient(r, r, 0, r, r, r);
     q.addColorStop(0, col); q.addColorStop(.25, col + 'aa'); q.addColorStop(1, col + '00'); g.fillStyle = q; g.fillRect(0, 0, r * 2, r * 2); return sprites[k] = s; };
-  const dot = (g, x, y, r, col, a = 1) => { g.globalAlpha = a; g.drawImage(glow(col, 24), x - r * 3, y - r * 3, r * 6, r * 6); g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalAlpha = 1; };
-  const ring = (g, x, y, r, col, a = 1) => { g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 1.4; g.setLineDash([2, 2]); g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; };
-  const text = (g, s, x, y, col = COL.ink, size = 11, al = 'left', w = 500) => { g.fillStyle = col; g.font = `${w} ${size}px -apple-system, "Helvetica Neue", Arial, sans-serif`; g.textAlign = al; g.fillText(s, x, y); };
+  // small pictures drawn once and stamped from then on: glowing dots, dashed rings and every piece of text
+  const stamps = new Map();
+  const stamp = (k, w, h, f) => { let e = stamps.get(k); if (e) return e; if (stamps.size > 500) stamps.clear(); const q = 2.5; e = document.createElement('canvas'); e.width = Math.ceil(w * q); e.height = Math.ceil(h * q); const g = e.getContext('2d'); g.scale(q, q); f(g); e.w = w; e.h = h; stamps.set(k, e); return e; };
+  const dot = (g, x, y, r, col, a = 1) => { const e = stamp(`d${r}${col}`, r * 6, r * 6, (q) => { q.drawImage(glow(col, 24), 0, 0, r * 6, r * 6); q.fillStyle = col; q.beginPath(); q.arc(r * 3, r * 3, r, 0, TAU); q.fill(); }); g.globalAlpha = a; g.drawImage(e, x - r * 3, y - r * 3, r * 6, r * 6); g.globalAlpha = 1; };
+  const ring = (g, x, y, r, col, a = 1) => { const z = r + 2, e = stamp(`r${r}${col}`, z * 2, z * 2, (q) => { q.strokeStyle = col; q.lineWidth = 1.4; q.setLineDash([2, 2]); q.beginPath(); q.arc(z, z, r, 0, TAU); q.stroke(); }); g.globalAlpha = a; g.drawImage(e, x - z, y - z, z * 2, z * 2); g.globalAlpha = 1; };
+  const font = (w, size) => `${w} ${size}px -apple-system, "Helvetica Neue", Arial, sans-serif`, wide = new Map(), ruler = document.createElement('canvas').getContext('2d');
+  const width = (s, size = 11, w = 500) => { const k = `${s}|${size}|${w}`; if (!wide.has(k)) { if (wide.size > 500) wide.clear(); ruler.font = font(w, size); wide.set(k, ruler.measureText(s).width); } return wide.get(k); };
+  const text = (g, s, x, y, col = COL.ink, size = 11, al = 'left', w = 500) => { if (!s) return; const n = width(s, size, w) + 4, h = size * 1.7, e = stamp(`t${s}|${col}|${size}|${w}`, n, h, (q) => { q.fillStyle = col; q.font = font(w, size); q.fillText(s, 2, size * 1.2); }); g.drawImage(e, x - 2 - (al === 'center' ? (n - 4) / 2 : al === 'right' ? n - 4 : 0), y - size * 1.2, e.w, e.h); };
   const photon = (g, x, y, band, a) => (band === 'red' ? dot(g, x, y, 2, COL.red, a) : ring(g, x, y, 2.8, '#ff6d70', a));
   const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
 
@@ -41,8 +46,8 @@
     g.strokeStyle = 'rgba(190,50,58,.4)'; g.lineWidth = 9 + 3 * fx; g.beginPath(); for (let x = -5; x <= W + 5; x += 8) g.lineTo(x, y + Math.sin(x / 26) * 3); g.stroke();
     shown.bx = ((shown.bx || 0) + shown.dt * 26 * (1 + fx)) % 22; g.fillStyle = '#ff6a66'; for (let x = shown.bx - 22; x < W + 10; x += 22) { g.beginPath(); g.ellipse(x, y + Math.sin(x / 26) * 3, 4, 2.6, .3, 0, TAU); g.fill(); }
     ls.forEach((l, i) => { const { y0, y1 } = rw[i], a = m.all[i], sel = i === m.li, my = (y0 + y1) / 2 + 4; if (sel) { g.strokeStyle = '#7fe9ff'; g.lineWidth = 1.5; g.strokeRect(1, y0 + 1, W - 2, y1 - y0 - 2); }
-      g.fillStyle = 'rgba(5,10,14,.62)'; g.font = '600 11px -apple-system, Arial'; const w = g.measureText(l.name).width + 14; rr(g, 6, my - 13, w, 18, 5); g.fill(); text(g, l.name, 13, my, COL.ink, 11, 'left', 600);
-      const s = a.state === 'unreached' ? 'no light gets here' : !m.sci ? m.idle ? '' : { below: 'a little light', inside: 'charging', past: 'full' }[a.state] : `${Sim.fmt(m.idle ? a.projected : a.dose.total)} J/cm²`; g.fillStyle = 'rgba(5,10,14,.62)'; g.font = '600 11px -apple-system, Arial'; const w2 = g.measureText(s).width + 14; if (s) { rr(g, W - w2 - 6, my - 13, w2, 18, 5); g.fill(); } text(g, s, W - 13, my, STC[a.state], 11, 'right', 600); });
+      g.fillStyle = 'rgba(5,10,14,.62)'; const w = width(l.name, 11, 600) + 14; rr(g, 6, my - 13, w, 18, 5); g.fill(); text(g, l.name, 13, my, COL.ink, 11, 'left', 600);
+      const s = a.state === 'unreached' ? 'no light gets here' : !m.sci ? m.idle ? '' : { below: 'a little light', inside: 'charging', past: 'full' }[a.state] : `${Sim.fmt(m.idle ? a.projected : a.dose.total)} J/cm²`; g.fillStyle = 'rgba(5,10,14,.62)'; const w2 = width(s, 11, 600) + 14; if (s) { rr(g, W - w2 - 6, my - 13, w2, 18, 5); g.fill(); } text(g, s, W - 13, my, STC[a.state], 11, 'right', 600); });
   }
   const STC = { unreached: '#7d93a0', below: '#8fd0ff', inside: '#ffcf5e', past: '#ff9a7a' };
 
@@ -101,14 +106,15 @@
     if (m.sci) legend(g, [['electrons', COL.e], ['protons +', '#bfeaff'], ['nitric oxide', COL.no], ['ATP', COL.atp]]);
   }
 
-  const legend = (g, a) => { if (W < 400) return; let x = 12; for (const [n, col, hollow] of a) { hollow ? ring(g, x, W - 13, 3, col) : dot(g, x, W - 13, 2.6, col); text(g, n, x + 7, W - 9.5, COL.dim, 9.5); x += g.measureText(n).width + 22; } };
+  const legend = (g, a) => { if (W < 400) return; let x = 12; for (const [n, col, hollow] of a) { hollow ? ring(g, x, W - 13, 3, col) : dot(g, x, W - 13, 2.6, col); text(g, n, x + 7, W - 9.5, COL.dim, 9.5); x += width(n, 9.5) + 22; } };
   // particle upkeep: add slowly up to the wanted number, let the rest live out their time
   const want = (n, make) => { for (let k = 0; k < 3 && parts.length < n; k++) parts.push(make()); if (!n) parts = parts.filter((p) => p.y > 0); };
   const want2 = (k, n, make) => { let have = 0; for (const p of parts) if (p.k === k) have++; for (let i = 0; i < 4 && have < n && parts.length < 300; i++, have++) parts.push(make()); if (k !== 'p' && k !== 's' && have > n + 3) { const i = parts.findIndex((p) => p.k === k); parts.splice(i, 1); } if (k === 'p' && !n) parts = parts.filter((p) => p.k !== 'p' || p.y > 0); };
   const move = (f) => { const dt = shown.dt; parts = parts.filter((p) => f(p, dt)); };
 
+  let hold = 0, step = .016;
   function frame(now) {
-    const m = get(); if (!m) return; const dt = Math.min(.05, (now - last) / 1000 || .033); last = now; shown.dt = dt; shown.idle = m.idle; t += dt;
+    const m = get(); if (!m) return; step += (Math.min(.1, (now - last) / 1000 || .016) - step) * .15; const dt = step * 2.4; last = now; shown.dt = dt; shown.idle = m.idle; t += dt;
     const k = `${m.zoom}|${m.id}|${W}|${m.sci}`; if (k !== key) { key = k; parts = []; const g = bg.getContext('2d'); g.setTransform(S, 0, 0, S, 0, 0); g.fillStyle = '#081117'; g.fillRect(0, 0, W, W); [bg1, bg2, bg3][m.zoom - 1](g, m); }
     if (m.li !== shown.li) { shown.li = m.li; if (m.zoom > 1) parts = []; }
     const a = performance.now(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bg, 0, 0); c.setTransform(S, 0, 0, S, 0, 0); [draw1, draw2, draw3][m.zoom - 1](c, m);
@@ -116,8 +122,7 @@
     load = load * .95 + (performance.now() - a) * .05;
     if (m.debug) { const d = { dose: Sim.fmt(m.x.dose.total), state: m.x.state, reach: m.x.reach.toFixed(4), unblock: m.x.unblock.toFixed(2), activity: m.x.activity.toFixed(2), flow: m.x.flow.toFixed(2), atp: m.x.atp.toFixed(2), phase: m.phase, parts: parts.length, 'ms/frame': load.toFixed(2) }; c.fillStyle = 'rgba(0,0,0,.72)'; c.fillRect(W - 128, 40, 122, 14 * 10 + 8); Object.entries(d).forEach(([n, v], i) => text(c, `${n}: ${v}`, W - 121, 56 + i * 14, '#9ff0c0', 10)); }
   }
-  let hold = 0, still = matchMedia('(prefers-reduced-motion: reduce)'), acc = 0;
-  function loop(now) { raf = 0; if (document.hidden) return; raf = requestAnimationFrame(loop); if (now - acc < (still.matches ? 1000 : shown.idle ? 60 : load > 5 ? 30 : 15) || now < hold) return; acc = now; frame(now); }
+  function loop(now) { raf = 0; if (document.hidden) return; raf = requestAnimationFrame(loop); if (now < hold) { last = now; return; } frame(now); }
   const go = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(loop); };
   window.Scene = {
     rest(ms) { hold = performance.now() + ms; },

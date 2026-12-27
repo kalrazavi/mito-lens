@@ -16,6 +16,7 @@ Red light guides promise a lot and show little. My browser extension [Mito Light
 - Leads with the likely benefit and when you might notice it. The science sits one level down.
 - Zooms from the skin to one cell to its "engine", the mitochondrion.
 - A timer that keeps running with the window closed, and a slider that looks 24 hours ahead.
+- Colours each spot by how much light it got and keeps that for 24 hours. Moving to another spot stops the lamp. One spot or all can be reset.
 
 ## What makes it different
 

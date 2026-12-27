@@ -12,7 +12,7 @@ const PH = { idle: 'Preview', on: 'Light going in', priming: 'Waking up', chargi
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const hm = (ms) => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
 const App = window.App = { D: null, st: null, id: null, li: 0, zoom: 1, scrub: null, debug: false, spot: null, past: false };
-let hov = null, saveT, big = false; const seen = {};
+let painted = 0, hov = null, saveT, big = false; const seen = {};
 const put = (id, v) => { if (seen[id] !== v) { seen[id] = v; $(id).textContent = v; } };                    // touch the page only when something differs
 const html = (id, v) => { if (seen[id] !== v) { seen[id] = v; $(id).innerHTML = v; } };
 
@@ -21,7 +21,15 @@ const layersOf = (s) => s.layers || App.D.tissues.stacks[s.stack];
 const setOf = (id) => { const s = spots()[id]; return { mode: s.mode, light: s.light || 'a', cm: 15, min: s.min, ...App.st.settings[id] }; };
 const factor = (l) => App.D.device.lights[l]?.factor ?? 1;
 const setup = (id) => { const s = setOf(id); return { ...s, factor: factor(s.light) }; };
-const lastSession = (id) => App.st.sessions.filter((x) => x.region === id && Date.now() - x.end < 864e5).at(-1);
+// the light a spot still holds: every session of the last 24 hours, unless it was reset
+const held = (id) => App.st.sessions.filter((x) => x.region === id && Date.now() - x.end < 864e5 && x.end > Math.max(App.st.cleared[id] || 0, App.st.cleared['*'] || 0)).map((x) => ({ ...x, factor: factor(x.light) }));
+const lastSession = (id) => held(id).at(-1);
+const minutes = (id) => held(id).reduce((n, x) => n + x.min, 0) + (App.st.run?.region === id ? Math.max(0, Math.min(Date.now(), App.st.run.end) - App.st.run.start) / 6e4 : 0);
+// how full the skin is, 0 to 1 and a bit beyond: light so far against the top of the range studies cite
+function charge(id) { const { device: dev, model: m } = App.D, run = App.st.run?.region === id ? { ...App.st.run, factor: factor(App.st.run.light) } : null, l = layersOf(spots()[id])[0]; let d = 0;
+  for (const x of held(id)) d += Sim.layerDose(dev, m, x, l.probe, (x.end - x.start) / 1000).total; if (run) d += Sim.layerDose(dev, m, run, l.probe, Math.max(0, Math.min(Date.now(), run.end) - run.start) / 1000).total; return d / Sim.val(m, 'band_high'); }
+const heat = (c) => { const mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t); return c < .5 ? mix([1, .8, .35, .3], [1, .58, .16, .72], c * 2) : mix([1, .58, .16, .72], [1, .16, .05, 1], Math.min(1, c * 2 - 1)); };
+let toastT; const toast = (t) => { $('toast').textContent = t; $('toast').style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').style.opacity = 0; }, 4500); };
 const clockAt = (u, s) => (u <= .5 ? s.start + (s.end - s.start) * u * 2 : s.end + 864e5 * ((u - .5) * 2) ** 2);
 const zoneOf = (id) => spots()[id].z[0];
 // the plain-language benefit; a region Alfred added falls back to its own text
@@ -33,6 +41,7 @@ App.view = () => {
   const run = App.st.run, id = App.id; let s = run && run.region === id ? { ...run, factor: factor(run.light) } : null, kind = 'run';
   if (!s && App.past) { const l = lastSession(id); if (l) { s = { ...l, factor: factor(l.light) }; kind = 'after'; } }
   if (!s) { s = setup(id); kind = 'plan'; }
+  s = { ...s, prior: held(id).filter((x) => x.start !== s.start) };
   let now = Date.now();
   if (App.scrub != null) { if (kind === 'plan') s = { ...s, start: now, end: now + s.min * 6e4 }; now = clockAt(App.scrub, s); }
   return { s, now, kind, phase: Sim.phase(s, now) };
@@ -42,7 +51,10 @@ const sceneState = () => {
   return { id: App.id, zoom: App.zoom, layers: ls, li: App.li, all, x: all[App.li], sci: $('sci').open && $('deep').open, phase: v.phase, ir: Sim.irradiance(App.D.device, v.s), model: App.D.model, idle: v.phase === 'idle', debug: App.debug };
 };
 
-App.select = (id, li) => { if (!spots()[id]) return; App.id = id; App.li = Math.min(li ?? benefit(id, 'both').layer, layersOf(cur()).length - 1); App.scrub = null; App.past = false; $('ask').style.display = 'none'; App.spot = null; keep(); draw(); Avatar.look(zoneOf(id)); };
+let pending = null; const lamp = async (path, body) => { pending = api(path, body); try { return await pending; } finally { pending = null; } };      // one lamp order at a time: a switch waits for a Start still on its way
+App.select = async (id, li) => { if (!spots()[id]) return; while (pending) await pending.catch(() => {}); const run = App.st.run;
+  if (run && run.region !== id) { const r = await lamp('/stop', {}); App.st.run = null; if (r.session) App.st.sessions.push(r.session); toast(r.session ? `Lamp stopped on ${spots()[run.region].name} after ${mmss(r.session.min * 60)}. It keeps its charge.` : 'Lamp stopped.'); }
+  App.id = id; App.li = Math.min(li ?? benefit(id, 'both').layer, layersOf(cur()).length - 1); App.scrub = null; App.past = held(id).length > 0; $('ask').style.display = 'none'; App.spot = null; keep(); draw(); Avatar.look(zoneOf(id)); };
 const keep = () => { clearTimeout(saveT); saveT = setTimeout(() => api('/state', { settings: App.st.settings, ui: { id: App.id, zoom: App.zoom, inside: App.st.ui.inside } }), 500); };
 const change = (k, val, light) => { App.st.settings[App.id] = { ...App.st.settings[App.id], [k]: val }; App.scrub = null; App.past = false; keep(); light ? controls() : draw(); tick(); };
 
@@ -60,7 +72,7 @@ function controls() {                                      // cheap enough to ru
 }
 function draw() {                                          // after a click
   const s = cur(), run = App.st.run; put('bulb', 'What your red light is doing for you');
-  const mine = Object.keys(spots()).filter((i) => spots()[i].origin === 'alfred'), row = (id) => `<button class="spot ${id === App.id ? 'sel' : ''} ${run?.region === id ? 'run' : doneToday(id) ? 'done' : ''}" data-id="${id}"><i></i><span>${esc(spots()[id].name)}</span></button>`;
+  const mine = Object.keys(spots()).filter((i) => spots()[i].origin === 'alfred'), row = (id) => `<button class="spot ${id === App.id ? 'sel' : ''} ${run?.region === id ? 'run' : held(id).length ? 'done' : ''}" data-id="${id}"><i></i><span>${esc(spots()[id].name)}</span></button>`;
   const open = [...document.querySelectorAll('#plan details[open]')].map((d) => d.dataset.g);
   html('plan', [...GROUPS, ...(mine.length ? [['Added by you', mine]] : [])].map(([g, ids]) => `<details data-g="${g}" ${open.includes(g) || ids.includes(App.id) ? 'open' : ''}><summary>${g}</summary>${ids.map(row).join('')}</details>`).join(''));
   controls(); paint();
@@ -70,7 +82,7 @@ function draw() {                                          // after a click
   html('study', esc(s.study) + (srcs ? '<br>' + srcs : ''));
   html('regb', s.origin === 'alfred' ? `${s.audited ? '' : '<button data-reg="ok">I checked this</button>'}<button data-reg="rm">Remove this spot</button>` : '');
   const L = layersOf(s)[b.layer]; put('m2n', L.tissue === 'muscle' ? 'Muscle cells charged' : L.tissue === 'follicle' ? 'Hair roots charged' : 'Skin cells charged');
-  const past = [...new Set(App.st.sessions.filter((x) => Date.now() - x.end < 864e5).map((x) => x.region))].filter((i) => spots()[i]);
+  const past = Object.keys(spots()).filter((i) => held(i).length);
   $('aftercard').style.display = past.length ? '' : 'none';
   html('after', past.map((i) => { const e = lastSession(i).end, h = (Date.now() - e) / 36e5; return `<button class="spot" data-past="${i}"><span>${esc(spots()[i].name)}</span><small>${h < 3 ? `peaks ${hm(e + 108e5)} to ${hm(e + 216e5)}` : h < 6 ? `peak now, until ${hm(e + 216e5)}` : 'fading'}</small></button>`; }).join(''));
   html('plain', `<p class="fact"><b>1. The light goes in</b>Most of it stays in the top centimetre. ${L.tissue === 'muscle' ? 'The outer muscle gets a small share.' : 'That is where it can do something.'}</p><p class="fact"><b>2. Your cells get a push</b>The idea is that light helps them make energy more easily. It is the leading idea, not a proven fact.</p>${App.view().s.mode === 'red' ? '' : '<p class="fact"><b>3. More blood arrives</b>In a study on the wrist, near-infrared raised blood flow in the skin during the light and for a while after.</p>'}<p class="fact"><b>${App.view().s.mode === 'red' ? 3 : 4}. The payoff comes later</b>In lab tests, cells had the most extra energy 3 to 6 hours after the light.</p>`);
@@ -78,8 +90,8 @@ function draw() {                                          // after a click
   document.querySelectorAll('#zoom button').forEach((q) => q.classList.toggle('on', +q.dataset.z === App.zoom)); tick();
 }
 function paint() {
-  const run = App.st.run?.region;
-  Avatar.zones(spots(), (id) => (id === run ? null : id === hov ? [.55, .95, 1, .75] : id === App.id ? [.4, .85, 1, .4] : lastSession(id) ? [1, .72, .25, .6] : null));
+  const run = App.st.run?.region; painted = Date.now();
+  Avatar.zones(spots(), (id) => { const c = charge(id); return c > .002 ? heat(c) : id === hov ? [.55, .95, 1, .75] : id === App.id && id !== run ? [.4, .85, 1, .4] : null; });
 }
 
 function say(v, x0, x, b) {                                // one plain sentence or two about right now
@@ -108,8 +120,10 @@ function tick(force) {                                          // four times a 
   const span = v.s.start ? v.now - v.s.end : 0; put('ph', PH[v.phase]);
   put('scrubt', !v.s.start ? 'Slide to look ahead' : v.now < v.s.end ? `${mmss((v.now - v.s.start) / 1000)} in` : `${span < 36e5 ? Math.round(span / 6e4) + ' min' : (span / 36e5).toFixed(1) + ' h'} after`); $('tonow').style.visibility = App.scrub == null ? 'hidden' : '';
   if (App.scrub == null) { const q = Math.round(!v.s.start ? 0 : v.now < v.s.end ? 500 * (v.now - v.s.start) / (v.s.end - v.s.start) : 500 + 500 * Math.sqrt(Math.min(1, span / 864e5))); if (+$('scrub').value !== q) $('scrub').value = q; }
-  put('go', run ? 'Stop' : 'Start'); $('go').classList.toggle('stop', !!run); put('clock', mmss(run ? Math.max(0, Math.ceil((run.end - Date.now()) / 1000)) : setOf(App.id).min * 60)); $('prog').firstChild.style.transform = `scaleX(${run ? Sim.clamp((Date.now() - run.start) / (run.end - run.start)) : 0})`;
+  put('go', run ? 'Stop' : held(App.id).length ? 'Add more' : 'Start'); $('go').classList.toggle('stop', !!run); put('clock', mmss(run ? Math.max(0, Math.ceil((run.end - Date.now()) / 1000)) : setOf(App.id).min * 60)); $('prog').firstChild.style.transform = `scaleX(${run ? Sim.clamp((Date.now() - run.start) / (run.end - run.start)) : 0})`;
   const q = run || { region: App.id, ...setOf(App.id) }; put('sum', `${spots()[q.region]?.name}, ${{ red: 'red', both: 'red and near-infrared', nir: 'near-infrared' }[q.mode]} at ${q.cm} cm` + (run && spots()[run.region]?.stack === 'face' ? '. Goggles on: three chimes at the end.' : ''));
+  if (run && Date.now() - painted > 900) paint();          // the colour deepens while the lamp is on
+  const mins = minutes(App.id); put('today', mins > .01 ? `${mins < 1 ? 'Under 1' : Math.round(mins)} min of light in the last 24 h` : 'No light here yet'); $('rspot').style.visibility = mins > .01 ? '' : 'hidden';
   $('tag').style.display = big && $('sci').open && $('deep').open ? 'inline-block' : 'none'; if (big) { const tag = App.zoom === 1 ? 'model' : v.phase === 'wave' || v.phase === 'tail' ? 'lab' : 'hypothesis'; $('tag').className = 'chip ' + tag; put('tag', LAB[tag]); }
   if (!$('deep').open || !$('sci').open || (Date.now() - (seen.sciAt || 0) < 900 && !force)) return; seen.sciAt = Date.now();                             // the science is only worked out while it is open
   html('now', Sim.narrate(claims, dev, m, v.s, ls, ls[App.li], v.now).map((c) => `<p><span class="chip ${c.label}">${LAB[c.label]}</span><br>${esc(c.text)}${c.sources.slice(0, 1).map((k) => `<a href="${esc(sources[k].url)}" title="${esc(sources[k].title)}">source</a>`).join('')}</p>`).join(''));
@@ -119,11 +133,11 @@ function tick(force) {                                          // four times a 
 App.context = () => { const v = App.view(), dev = App.D.device, m = App.D.model;
   return `[on screen: ${App.id} (${cur().name}) | ${v.kind === 'run' ? 'lamp on' : v.kind === 'after' ? 'after a session' : 'not started, planned'} | phase ${v.phase} | mode ${v.s.mode} | ${v.s.cm} cm | ${v.s.start ? `${((Math.min(v.now, v.s.end) - v.s.start) / 6e4).toFixed(1)} of ` : ''}${v.s.min} min | benefit shown: ${benefit(App.id, v.s.mode).headline} (${EV[cur().ev]}) | doses in J/cm² (${v.s.start ? 'so far' : 'planned total'}): surface ${Sim.fmt(Sim.layerDose(dev, m, v.s, 0, v.s.start ? Math.max(0, Math.min(v.now, v.s.end) - v.s.start) / 1000 : v.s.min * 60).total)}, ${layersOf(cur()).map((l, i) => { const x = Sim.indices(dev, m, v.s, l, v.now); return `${l.name.toLowerCase()} at ${l.probe} mm ${Sim.fmt(v.s.start ? x.dose.total : x.projected)} ${x.state}${i === App.li ? ' (selected)' : ''}`; }).join(', ')}${App.spot ? ` | he clicked an empty spot: ${App.spot.v === 'f' ? 'front' : 'back'} view, dx ${App.spot.dx}, y ${App.spot.y}` : ''}]`; };
 App.reload = async () => { [App.D, App.st] = await Promise.all([api('/data'), api('/state')]); App.st.ui.inside ??= true; if (!spots()[App.id]) App.id = null; };
-App.start = async () => { App.past = false; if (App.st.run) { const r = await api('/stop', {}); App.finish(r.session); } else { const s = setOf(App.id); App.scrub = null; App.st.run = (await api('/start', { region: App.id, ...s })).run; draw(); Avatar.look(zoneOf(App.id)); } };
+App.start = async () => { if (pending) return; App.past = false; if (App.st.run) { const r = await lamp('/stop', {}); App.finish(r.session); } else { const s = setOf(App.id); App.scrub = null; App.st.run = (await lamp('/start', { region: App.id, ...s })).run; draw(); Avatar.look(zoneOf(App.id)); } };
 App.finish = (s) => { App.st.run = null; if (s && s.region === App.id) App.past = true; if (s && !App.st.sessions.some((x) => x.start === s.start)) App.st.sessions.push(s); draw(); };
 App.setZoom = (z) => { App.zoom = z; keep(); draw(); };
-const calm = App.calm = (ms = 260) => { Avatar.rest(ms); Scene.rest(ms); };      // let a panel open before anything heavy draws
-const enlarge = (b) => { calm(120); big = b; $('cell').classList.toggle('big', b); tick(); };
+const calm = App.calm = (ms = 90) => { Avatar.rest(ms); Scene.rest(ms); };      // let a panel open before anything heavy draws
+const enlarge = (b) => { calm(60); big = b; $('cell').classList.toggle('big', b); tick(); };
 
 (async () => {
   await App.reload(); App.zoom = App.st.ui.zoom || 1; App.id = App.st.run?.region || (spots()[App.st.ui.id] ? App.st.ui.id : 'chestL'); App.li = benefit(App.id, 'both').layer;
@@ -141,8 +155,10 @@ const enlarge = (b) => { calm(120); big = b; $('cell').classList.toggle('big', b
   $('bars').onpointerdown = (e) => { const b = e.target.closest('[data-li]'); if (b) { App.li = +b.dataset.li; draw(); } };
   $('bars').onkeydown = (e) => { const b = e.target.closest('[data-li]'); if (b && e.key === 'Enter') { App.li = +b.dataset.li; draw(); } };
   $('scene').onclick = (e) => { if (!big) return enlarge(true); if (App.zoom !== 1) return; const i = Scene.layerAt(layersOf(cur()), e.offsetY); if (i >= 0) { App.li = i; draw(); } };
-  $('after').onclick = (e) => { const b = e.target.closest('[data-past]'); if (b) { App.select(b.dataset.past); App.past = true; draw(); } }; for (const k of ['deep', 'sci']) $(k).ontoggle = () => { calm(150); tick(true); };
+  $('after').onclick = (e) => { const b = e.target.closest('[data-past]'); if (b) App.select(b.dataset.past); }; for (const k of ['deep', 'sci']) $(k).ontoggle = () => { calm(150); tick(true); };
   $('regb').onclick = async (e) => { const r = e.target.dataset.reg; if (!r || (r === 'rm' && !confirm(`Remove "${cur().name}" from the app?`))) return; await api('/region', { id: App.id, remove: r === 'rm' }); await App.reload(); App.id ? draw() : App.select('chestL'); };
+  const reset = async (id) => { const r = await api('/reset', { id }); App.st.cleared = r.cleared; if (id === '*' || App.st.run?.region === id) App.st.run = null; if (r.session) App.st.sessions.push(r.session); App.past = false; App.scrub = null; draw(); toast(id === '*' ? 'All spots reset.' : `${spots()[id].name} reset.`); };
+  $('rspot').onclick = () => reset(App.id); $('rall').onclick = () => reset('*');
   $('scrub').oninput = (e) => { App.scrub = e.target.value / 1000; tick(); }; $('tonow').onclick = () => { App.scrub = null; tick(); }; $('go').onclick = App.start;
   addEventListener('visibilitychange', () => document.hidden || draw());
   addEventListener('keydown', (e) => {
@@ -151,7 +167,7 @@ const enlarge = (b) => { calm(120); big = b; $('cell').classList.toggle('big', b
     const steps = Object.keys(spots()).filter((i) => i !== 'extra'), k = e.key;
     if (k === ' ') { e.preventDefault(); document.activeElement?.blur(); if (!e.repeat) App.start(); }
     else if ('123'.includes(k) && App.st.run?.region !== App.id) change('mode', ['red', 'both', 'nir'][k - 1]);
-    else if ((k === 'ArrowLeft' || k === 'ArrowRight') && e.target.type !== 'range') { const i = steps.indexOf(App.id); App.select(steps[(i + (k === 'ArrowLeft' ? -1 : 1) + steps.length) % steps.length]); }
+    else if ((k === 'ArrowLeft' || k === 'ArrowRight') && e.target.type !== 'range' && !App.st.run) { const i = steps.indexOf(App.id); App.select(steps[(i + (k === 'ArrowLeft' ? -1 : 1) + steps.length) % steps.length]); }
     else if (k === 'l') App.setZoom(App.zoom % 3 + 1); else if (k === 'd') App.debug = !App.debug; else if (k === 'Escape') { enlarge(false); Alfred.toggle(false); }
   });
   Alfred.init();

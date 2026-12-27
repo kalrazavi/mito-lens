@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.5 · 27 Dec 2026 · Switching, stopping and resetting
+### Fixed
+- **The lamp kept running on the old spot when I moved on.** Fix: picking another spot stops the lamp, saves the time and says so, even in the moment right after Start.
+- **The window could open without its program.** Cause: the launcher of Nexus had been copied into this project. Fix: the right one is back, and the build refuses a wrong one.
+### Added
+- Spots are coloured by how much light they got, from pale gold to red, and keep it for 24 hours. More light on the same spot adds up.
+- Reset for one spot or all. The log and the daily minutes for the maker's limit stay.
+
+## v1.4 · 27 Dec 2026 · One smooth movement
+### Fixed
+- **Animations looked like stop motion.** Cause: the cell view was held to about 16 pictures a second before Start and 30 when busy, to save battery. Fix: it draws on every screen refresh. To afford that, texts, glows, organs and bones are drawn once and reused, and the time step is evened out.
+
+## v1.3 · 27 Dec 2026 · Faster effects
+### Fixed
+- **Effects moved very slowly.** Cause: gentle speeds, and on a slow frame the animation fell into slow motion. Fix: the cell view runs 2.4 times faster, the waves on the body almost 3 times, the camera twice, and slow frames now catch up.
+
 ## v1.2 · 27 Dec 2026 · Fable looks into unknown spots
 - Alfred runs on Opus. A spot the app does not know goes to a separate Fable run with up to three Opus researchers. It comes back as a card, benefit first.
 
