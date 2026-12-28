@@ -18,6 +18,11 @@ Red light guides promise a lot and show little. My browser extension [Mito Light
 - A timer that keeps running with the window closed, and a slider that looks 24 hours ahead.
 - Colours each spot by how much light it got and keeps that for 24 hours. Moving to another spot stops the lamp. One spot or all can be reset.
 
+<p>
+  <img src="preview/benefit.png" width="380" alt="The likely benefit for the left chest in plain words, marked as early signs only, with three bars for what one session would do in theory">
+  <img src="preview/cell_engine.png" width="420" alt="The deepest view: the inside of one cell, with the part where the light lands and the energy maker labelled">
+</p>
+
 ## What makes it different
 
 - **Honest about limits.** Every benefit says how certain it is, and the view shows where no light arrives.
