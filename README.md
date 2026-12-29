@@ -1,4 +1,4 @@
-# Mito Lens
+# Mito Lens: red light therapy viewer for the Mac
 
 **What my red light should be doing under the skin, in theory.** A Mac app with a 3D body: pick the spot the lamp points at, press Start, and see the likely benefit first, then what is meant to happen down to a single cell.
 
@@ -52,6 +52,10 @@ I am not a programmer. I set the idea and the rules, tested each version and sen
 ## Credits
 
 The body is made from [MakeHuman](http://www.makehumancommunity.org/)'s base model (CC0). MITO LIGHT is a brand of its owner. This is an independent personal project, not made or endorsed by them.
+
+## About the author
+
+Built by **Ali Razavi**, an AI implementation and customer success specialist working with voice AI and AI agents. More of my apps are on [my GitHub profile](https://github.com/kalrazavi), and you can find me on [LinkedIn](https://www.linkedin.com/in/ali-razavi-k/).
 
 ## Changelog
 ### v1.0 to v1.5 · 27 Dec 2026
